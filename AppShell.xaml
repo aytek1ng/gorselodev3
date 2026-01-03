@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="gorselodev3.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:gorselodev3"
+    xmlns:views="clr-namespace:gorselodev3.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.FlyoutBackgroundColor="{StaticResource PrimaryDark}"
+    Shell.NavBarIsVisible="True">
+
+    <!-- Custom Flyout Item Template -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="70" Padding="0,2">
+                <!-- Background Image Container -->
+                <!-- User to add images with these names later -->
+                <Image Source="{Binding Icon}"
+                       Aspect="AspectFill"
+                       Opacity="0.3"
+                       VerticalOptions="Fill"
+                       HorizontalOptions="Fill"/>
+                
+                <!-- Text Container -->
+                <Label Text="{Binding Title}"
+                       TextColor="{StaticResource White}"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       Padding="20,0,0,0"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Flyout Header (Optional) - Can be added if needed -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="100" BackgroundColor="Black" RowDefinitions="auto,auto">
+            <Label Text="Görsel Programlama Dersi"
+                   TextColor="{StaticResource White}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Grid.Row="0"/>
+            <Label Text="Ödev - 3"
+                   TextColor="{StaticResource White}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Grid.Row="1"/>
+        </Grid>
+        
+    </Shell.FlyoutHeader>
+
+    <!-- Menu Items -->
+    <!-- Icons are treated as Background Images in the template above -->
+    
+    <FlyoutItem Title="Ana Sayfa" Icon="menu_bg_home.png">
+        <ShellContent ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar" Icon="menu_bg_currency.png">
+        <ShellContent ContentTemplate="{DataTemplate views:CurrencyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler" Icon="menu_bg_news.png">
+        <ShellContent ContentTemplate="{DataTemplate views:NewsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Hava Durumu" Icon="menu_bg_weather.png">
+        <ShellContent ContentTemplate="{DataTemplate views:WeatherPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar" Icon="menu_bg_todo.png">
+        <ShellContent ContentTemplate="{DataTemplate views:TodoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar" Icon="menu_bg_settings.png">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

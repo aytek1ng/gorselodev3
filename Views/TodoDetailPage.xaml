@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselodev3.Views.TodoDetailPage"
+             Title="Görev Detayı">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            <Label Text="Başlık" FontSize="16" FontAttributes="Bold" />
+            <Entry x:Name="TitleEntry" Placeholder="Görev başlığı giriniz" />
+
+            <Label Text="Detay" FontSize="16" FontAttributes="Bold" />
+            <Editor x:Name="DetailEditor" Placeholder="Görev detayları..." HeightRequest="100" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Tarih" FontSize="16" FontAttributes="Bold" />
+                    <DatePicker x:Name="TaskDatePicker" />
+                </VerticalStackLayout>
+                
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Saat" FontSize="16" FontAttributes="Bold" />
+                    <TimePicker x:Name="TaskTimePicker" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Button Text="Kaydet" 
+                    Clicked="OnSaveClicked" 
+                    BackgroundColor="{StaticResource Primary}" 
+                    TextColor="White" 
+                    CornerRadius="8"
+                    Margin="0,20,0,0"/>
+            
+            <Button Text="İptal" 
+                    Clicked="OnCancelClicked" 
+                    BackgroundColor="LightGray" 
+                    TextColor="Black" 
+                    CornerRadius="8"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

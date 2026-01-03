@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:gorselodev3.Models"
+             x:Class="gorselodev3.Views.CurrencyPage"
+             Title="Piyasalar"
+             BackgroundColor="#F0F2F5">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="refresh.png" Text="Yenile" Order="Primary" Clicked="OnRefreshClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <!-- Background Image with low opacity -->
+        <Image Source="menu_bg_currency.png" 
+               Aspect="AspectFill" 
+               Opacity="0.1"
+               HorizontalOptions="Fill" 
+               VerticalOptions="Fill"/>
+
+        <Grid RowDefinitions="Auto, *">
+            <!-- Header -->
+            <Grid Grid.Row="0" Padding="15,10" ColumnDefinitions="2*, 1*, 1*, 1*">
+                <Label Text="Döviz" FontAttributes="Bold" TextColor="#333"/>
+                <Label Grid.Column="1" Text="Alış" FontAttributes="Bold" HorizontalOptions="End" TextColor="#666"/>
+                <Label Grid.Column="2" Text="Satış" FontAttributes="Bold" HorizontalOptions="End" TextColor="#666"/>
+                <Label Grid.Column="3" Text="Değişim" FontAttributes="Bold" HorizontalOptions="End" TextColor="#666"/>
+            </Grid>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator x:Name="LoadingIndicator" 
+                               Grid.RowSpan="2"
+                               IsRunning="True" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" 
+                               Color="#512BD4" 
+                               ZIndex="99"/>
+
+            <!-- List -->
+            <CollectionView x:Name="CurrencyList" 
+                            Grid.Row="1" 
+                            IsVisible="False"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CurrencyRate">
+                        <Grid Padding="15,12" ColumnDefinitions="2*, 1*, 1*, 1*">
+                            <!-- Separator -->
+                            <BoxView Grid.ColumnSpan="4" 
+                                     HeightRequest="1" 
+                                     Color="#E0E0E0" 
+                                     VerticalOptions="End"/>
+
+                            <Label Text="{Binding Name}" 
+                                   VerticalOptions="Center" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#333"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <Label Grid.Column="1" 
+                                   Text="{Binding Buying}" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="End"
+                                   TextColor="#333"
+                                   FontSize="13"/>
+
+                            <Label Grid.Column="2" 
+                                   Text="{Binding Selling}" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="End"
+                                   TextColor="#333"
+                                   FontSize="13"/>
+
+                            <Label Grid.Column="3" 
+                                   Text="{Binding Change}" 
+                                   VerticalOptions="Center" 
+                                   HorizontalOptions="End"
+                                   TextColor="{Binding ChangeColor}"
+                                   FontAttributes="Bold"
+                                   FontSize="13"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselodev3.Views.SettingsPage"
+             Title="Ayarlar">
+    <VerticalStackLayout Spacing="20" Padding="30">
+        <Label Text="Ayarlar" FontSize="24" FontAttributes="Bold" />
+        
+        <HorizontalStackLayout Spacing="20" VerticalOptions="Center">
+            <Label Text="Karanlık Mod (Dark Mode)" VerticalOptions="Center" />
+            <Switch x:Name="ThemeSwitch" Toggled="OnThemeSwitchToggled" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+</ContentPage>

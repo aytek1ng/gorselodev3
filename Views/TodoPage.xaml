@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:gorselodev3.Models"
+             x:Class="gorselodev3.Views.TodoPage"
+             Title="Yapılacaklar">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Yenile" Clicked="OnRefreshClicked" Order="Primary" IconImageSource="refresh.png" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*">
+        <CollectionView x:Name="TodoList" SelectionMode="None" Margin="10">
+            <CollectionView.EmptyView>
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="Henüz görev yok." FontSize="18" TextColor="Gray" HorizontalOptions="Center"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Frame Margin="0,5" Padding="10" CornerRadius="10" HasShadow="True">
+                        <Grid ColumnDefinitions="Auto, *, Auto" RowDefinitions="Auto, Auto" ColumnSpacing="10">
+                            
+                            <!-- Checkbox (Left) -->
+                            <CheckBox Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"
+                                      IsChecked="{Binding IsCompleted}" 
+                                      IsEnabled="True" 
+                                      CheckedChanged="OnCheckBoxCheckedChanged"
+                                      VerticalOptions="Center"/>
+
+                            <!-- Content (Center) -->
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding Title}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            <Setter Property="TextColor" Value="Gray" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <Label Text="{Binding Detail}" 
+                                       FontSize="13" 
+                                       TextColor="Gray"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2" />
+                                
+                                <HorizontalStackLayout Spacing="10">
+                                    <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" FontSize="11" TextColor="Gray"/>
+                                    <Label Text="{Binding Time, StringFormat='{0:hh\:mm}'}" FontSize="11" TextColor="Gray"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- Buttons (Right) -->
+                            <HorizontalStackLayout Grid.Column="2" Grid.Row="0" Grid.RowSpan="2" Spacing="5" VerticalOptions="Center">
+                                <Button Text="✏️" 
+                                        Clicked="OnEditClicked" 
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Orange" 
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        CornerRadius="5"/>
+                                
+                                <Button Text="🗑️" 
+                                        Clicked="OnDeleteClicked" 
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Red" 
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        Padding="0"
+                                        CornerRadius="5"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <!-- Floating Action Button for Add -->
+        <Button Text="+" 
+                Clicked="OnAddClicked"
+                FontSize="30"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"/>
+    </Grid>
+</ContentPage>

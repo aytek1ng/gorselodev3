@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselodev3.Views.WeatherPage"
+             Title="Hava Durumu"
+             BackgroundColor="#F0F2F5">
+
+    <!-- Ana Grid: İçerik ve FAB butonunu üst üste bindirmek için -->
+    <Grid>
+        <!-- Background -->
+        <Image Source="menu_bg_weather.png" 
+               Aspect="AspectFill" 
+               Opacity="0.1"
+               HorizontalOptions="Fill" 
+               VerticalOptions="Fill"/>
+
+        <!-- Şehir Listesi -->
+        <CollectionView x:Name="CitiesList" 
+                        SelectionMode="None"
+                        Margin="0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <BoxView HeightRequest="10" Color="Transparent"/>
+            </CollectionView.Header>
+            <CollectionView.Footer>
+                <!-- Butonun altında liste elemanları kalmasın diye boşluk -->
+                <BoxView HeightRequest="80" Color="Transparent"/>
+            </CollectionView.Footer>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="15,0" Padding="0" BorderColor="Transparent" CornerRadius="20" HasShadow="True" BackgroundColor="White">
+                        <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, Auto">
+                            
+                            <!-- Şehir Adı -->
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Name}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#333"
+                                   Padding="15,10,0,0"/>
+
+                            <!-- Sil Butonu (Sağ üst) -->
+                            <Button Grid.Row="0" Grid.Column="1"
+                                    Text="Sil" 
+                                    TextColor="#FF5252"
+                                    BackgroundColor="Transparent"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    HeightRequest="40"
+                                    Margin="0,5,10,0"
+                                    HorizontalOptions="End"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <!-- MGM Hava Durumu Kartı Görseli -->
+                            <Image Grid.Row="1" Grid.ColumnSpan="2"
+                                   Source="{Binding Source}" 
+                                   HeightRequest="200"
+                                   Margin="0,0,0,0"
+                                   BackgroundColor="#F5F5F5"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Yüzen Ekleme Butonu (FAB) -->
+        <Button Text="+" 
+                Clicked="OnAddCityClicked"
+                FontSize="30"
+                FontAttributes="Bold"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="30"
+                WidthRequest="60"
+                HeightRequest="60"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="20"
+                Shadow="{Shadow Brush=Black, Offset='2,2', Radius=5, Opacity=0.4}"/>
+    </Grid>
+</ContentPage>

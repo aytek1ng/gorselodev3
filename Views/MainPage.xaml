@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gorselodev3.Views.MainPage"
+             Title="Ana Sayfa"
+             BackgroundColor="#FAFAFA">
+
+    <Grid>
+        <!-- Background Image with low opacity -->
+        <Image Source="logo.jpg"
+               Aspect="AspectFill"
+               Opacity="0.1"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"/>
+
+        <ScrollView>
+            <Grid ColumnDefinitions="*,*" 
+                  Padding="20" 
+                  ColumnSpacing="20" 
+                  VerticalOptions="Center">
+            
+                <!-- Sol Sütun (3 Satır: Profil Resmi + 2 Text) -->
+                <VerticalStackLayout Grid.Column="0" Spacing="15" VerticalOptions="Center">
+                    
+                    <!-- Row 1: Profil Resmi (Yuvarlak Çerçeve) -->
+                    <Border StrokeShape="RoundRectangle 75"
+                            Stroke="#E0E0E0"
+                            StrokeThickness="2"
+                            HeightRequest="150"
+                            WidthRequest="150"
+                            HorizontalOptions="Center">
+                        <Image Source="profil_resmi.jpg"
+                               Aspect="AspectFill"
+                               HeightRequest="150"
+                               WidthRequest="150"/>
+                    </Border>
+
+                    <!-- Row 2: İsim -->
+                    <Label Text="Aytekin Yılmaz"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#263238"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <!-- Row 3: Öğrenci No -->
+                    <Label Text="23640310007"
+                           FontSize="16"
+                           TextColor="#757575"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+
+                <!-- Sağ Sütun (4 Satır: Logo + 3 Text) -->
+                <VerticalStackLayout Grid.Column="1" Spacing="15" VerticalOptions="Center">
+                    
+                    <!-- Row 1: Logo (Dotnet Bot) -->
+                    <Image Source="logo.jpg"
+                           HeightRequest="120"
+                           HorizontalOptions="Center" 
+                           Aspect="AspectFit"/>
+
+                    <!-- Row 2: Bölüm -->
+                    <Label Text="Bartın Üniversitesi"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#263238"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <!-- Row 3: Ders Adı -->
+                    <Label Text="Bilgisayar Mühendisliği"
+                           FontSize="16"
+                           TextColor="#546E7A"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                    <!-- Row 4: Okul -->
+                    <Label Text="BSM322 - Görsel Programlama"
+                           FontSize="14"
+                           TextColor="#9E9E9E"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

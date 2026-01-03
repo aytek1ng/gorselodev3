@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:gorselodev3.Models"
+             x:Class="gorselodev3.Views.NewsPage"
+             Title="Haberler"
+             BackgroundColor="#F0F2F5">
+
+    <Grid>
+        <!-- Background -->
+        <Image Source="menu_bg_news.png" 
+               Aspect="AspectFill" 
+               Opacity="0.1"
+               HorizontalOptions="Fill" 
+               VerticalOptions="Fill"/>
+
+        <Grid RowDefinitions="Auto, *">
+            <CollectionView x:Name="CategoryList" 
+                            HeightRequest="60" 
+                            SelectionMode="Single"
+                            SelectionChanged="OnCategorySelectionChanged"
+                            Margin="0,10,0,5"
+                            VerticalScrollBarVisibility="Never"
+                            HorizontalScrollBarVisibility="Never">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.Header>
+                    <BoxView WidthRequest="15" Color="Transparent"/>
+                </CollectionView.Header>
+                <CollectionView.Footer>
+                    <BoxView WidthRequest="15" Color="Transparent"/>
+                </CollectionView.Footer>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15,8" 
+                               CornerRadius="20" 
+                               HasShadow="False"
+                               BackgroundColor="{Binding BgColor}"
+                               BorderColor="{Binding BorderColor}">
+                            <Label Text="{Binding Title}" 
+                                   TextColor="{Binding TextColor}"
+                                   FontAttributes="Bold"
+                                   FontSize="13"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"/>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <CollectionView x:Name="NewsList" 
+                            Grid.Row="1" 
+                            SelectionMode="Single" 
+                            SelectionChanged="OnNewsSelected"
+                            Margin="10">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:NewsItem">
+                        <Frame Padding="0" CornerRadius="15" IsClippedToBounds="True" BorderColor="Transparent" HasShadow="True" BackgroundColor="White">
+                            <Grid RowDefinitions="140, Auto, Auto">
+                                <Image Source="{Binding ImageUrl}" 
+                                       Aspect="AspectFill" 
+                                       HeightRequest="140"
+                                       HorizontalOptions="Fill"/>
+                                
+                                <VerticalStackLayout Grid.Row="1" Padding="10,8" Spacing="5">
+                                    <Label Text="{Binding Title}" 
+                                           FontAttributes="Bold" 
+                                           LineBreakMode="TailTruncation" 
+                                           MaxLines="3" 
+                                           FontSize="13"
+                                           TextColor="#212121"/>
+                                </VerticalStackLayout>
+                                
+                                <Label Grid.Row="2" 
+                                       Text="{Binding PubDate, StringFormat='{0:dd MMM HH:mm}'}" 
+                                       FontSize="10" 
+                                       TextColor="#757575"
+                                       Padding="10,0,10,10"
+                                       VerticalOptions="End"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <ActivityIndicator x:Name="LoadingIndicator" 
+                               Grid.Row="1" 
+                               IsRunning="False" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"
+                               Color="#512BD4"/>
+        </Grid>
+    </Grid>
+</ContentPage>
